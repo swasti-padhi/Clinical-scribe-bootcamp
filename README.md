@@ -32,7 +32,7 @@ npm run dev
 Update `backend/.env` with:
 
 ```env
-ANTHROPIC_API_KEY=your_key
+OPENAI_KEY=your_key
 SARVAM_API_KEY=your_key
 FRONTEND_ORIGIN=http://localhost:5173
 ```
