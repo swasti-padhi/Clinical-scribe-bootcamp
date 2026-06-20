@@ -6,7 +6,7 @@ VS Code-ready full-stack MVP for the AI Bootcamp clinical scribe project.
 
 - `frontend/` — React + Vite app for Vercel
 - `backend/` — Node/Express API for Railway
-- `backend/prompts/` — separated CC-SC-R prompts
+- `backend/prompts/` — separated prompts
 - `backend/knowledge/` — original knowledge artefacts provided for the project
 
 ## Original knowledge artefacts included
@@ -55,7 +55,7 @@ Open the local Vite URL.
 1. Create a Railway project.
 2. Set root directory to `backend`.
 3. Add env vars:
-   - `ANTHROPIC_API_KEY`
+   - `OPENAI_KEY`
    - `SARVAM_API_KEY`
    - `FRONTEND_ORIGIN=https://your-vercel-url.vercel.app`
 4. Deploy.
