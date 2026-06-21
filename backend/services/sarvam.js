@@ -8,10 +8,12 @@ export async function transcribeWithSarvam(filePath) {
   }
 
   const formData = new FormData();
-
   formData.append("file", fs.createReadStream(filePath));
-  formData.append("model", "saaras:v3-realtime");
-  formData.append("language_code", "hi-IN");
+
+  // From Saaras docs: use saaras:v3 + mode="transcribe" for standard STT
+  formData.append("model", "saaras:v3");
+  formData.append("mode", "transcribe");          // key piece from the Saaras docs
+  formData.append("language_code", "en-IN");      // or "hi-IN" if your audio is actually Hindi
   formData.append("with_timestamps", "false");
 
   const response = await axios.post(
