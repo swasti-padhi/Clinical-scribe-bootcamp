@@ -75,11 +75,24 @@ Now produce the final SOAP note using the required CC-SC-R output format.
 
     const { flagLevel, redFlags, drugFlags, missing } = classifyFlags(soap);
 
-    saveConsultation({
-      id, date, savedAt: new Date().toISOString(),
-      chiefComplaint, soap, flagLevel, redFlags, drugFlags, missing,
-      approved: false, approvedAt: null
-    }).catch(err => console.error("DB save error:", err));
+    try {
+    await saveConsultation({
+        id,
+        date,
+        savedAt: new Date().toISOString(),
+        chiefComplaint,
+        soap,
+        flagLevel,
+        redFlags,
+        drugFlags,
+        missing,
+        approved: false,
+        approvedAt: null
+    });
+} catch (err) {
+    console.error("SUPABASE ERROR");
+    console.error(err);
+}
 
     res.json({ soap, extraction, consultationId: id, sources: chunks.map(c => ({ source: c.source, score: c.score, text: c.text })) });
   } catch (error) {
